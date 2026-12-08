@@ -1,0 +1,108 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum RoomStatus {
+  AVAILABLE
+  BOOKED
+  OCCUPIED
+  MAINTENANCE
+}
+
+enum BookingStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  CANCELLED
+}
+
+model User {
+  id           String   @id @default(uuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model RoomType {
+  id           String      @id @default(uuid())
+  name         String
+  slug         String      @unique
+  description  String      @db.Text
+  priceMonthly Int
+  size         String
+  facilities   Json
+  images       RoomImage[]
+  rooms        Room[]
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+}
+
+model RoomImage {
+  id         String   @id @default(uuid())
+  roomTypeId String
+  roomType   RoomType @relation(fields: [roomTypeId], references: [id], onDelete: Cascade)
+  imageUrl   String
+  isPrimary  Boolean  @default(false)
+}
+
+model Room {
+  id         String     @id @default(uuid())
+  roomTypeId String
+  roomType   RoomType   @relation(fields: [roomTypeId], references: [id], onDelete: Restrict)
+  roomNumber String     @unique
+  floor      Int        @default(1)
+  status     RoomStatus @default(AVAILABLE)
+  notes      String?
+  bookings   Booking[]
+  tenant     Tenant?
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+}
+
+model Booking {
+  id              String        @id @default(uuid())
+  bookingCode     String        @unique
+  roomId          String
+  room            Room          @relation(fields: [roomId], references: [id])
+  guestName       String
+  guestAddress    String        @db.Text
+  guestPhone      String
+  guestOccupation String
+  moveInDate      DateTime
+  status          BookingStatus @default(PENDING)
+  adminNotes      String?
+  tenant          Tenant?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+}
+
+model Tenant {
+  id          String    @id @default(uuid())
+  bookingId   String?   @unique
+  booking     Booking?  @relation(fields: [bookingId], references: [id])
+  roomId      String    @unique
+  room        Room      @relation(fields: [roomId], references: [id])
+  fullName    String
+  address     String    @db.Text
+  phone       String
+  occupation  String
+  startDate   DateTime
+  nextDueDate DateTime
+  isActive    Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model SiteConfig {
+  id        String   @id @default(uuid())
+  key       String   @unique
+  value     String   @db.Text
+  updatedAt DateTime @updatedAt
+}

@@ -1,0 +1,27 @@
+---
+description: Pedoman Engineering, TypeScript, dan UI/UX Design Taste (Leonxlnx/taste-skill) untuk Griya Asri Residence
+globs: ["apps/**/*"]
+alwaysApply: true
+---
+
+# Aturan Pengembangan Griya Asri Residence
+
+## 1. Standar UI/UX (`Leonxlnx/taste-skill`)
+- Rujuk konfigurasi lengkap `taste-skill` di `.agents/skills/design-taste-frontend/SKILL.md` dan referensi di `.agents/skills/design-taste-frontend/references/`.
+- **Identitas Visual Griya Asri:**
+  - Background Utama (*Warm Off-White*): `#FAFAF9` (`stone-50`)
+  - Teks Utama (*Charcoal*): `#1C1917` (`stone-900`)
+  - Aksen Utama (*Deep Forest / Emerald*): `#14532D` (`emerald-900`) / `#047857` (`emerald-700`)
+  - Tipografi: `Plus Jakarta Sans` (Heading) & `Inter` (Body)
+- **Public Booking Modal:** Tanpa login, `backdrop-blur-sm` + `bg-black/50`, dapat ditutup via tombol `X`, `ESC`, atau klik overlay luar, `max-h-[90vh] overflow-y-auto` untuk mobile, validasi real-time, skeleton loader, dan tombol submit disabled + loading spinner saat mengirim.
+
+## 2. Frontend (React + TypeScript)
+- Dilarang keras menggunakan tipe `any`. Semua interface/type didefinisikan di `apps/frontend/src/types/`.
+- Pisahkan pemanggilan API di `apps/frontend/src/services/` dan custom hooks di `apps/frontend/src/hooks/`.
+- Gunakan utilitas terpusat `formatRupiah` (`Intl.NumberFormat('id-ID')`) dan `formatDateID` (`Intl.DateTimeFormat('id-ID')`).
+
+## 3. Backend (NestJS)
+- Wajib DTO dengan `class-validator` pada setiap `POST`, `PUT`, `PATCH`.
+- Aktifkan global `ValidationPipe({ whitelist: true, forbidNonWhitelisted: true })`.
+- Gunakan Global Response Interceptor `{ success, message, data }` dan built-in NestJS HTTP Exceptions berbahasa Indonesia.
+- Gunakan `prisma.$transaction` untuk mencegah double booking dan `@nestjs/throttler` pada `POST /api/public/bookings`.

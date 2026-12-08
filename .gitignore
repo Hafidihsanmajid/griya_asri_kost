@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+apps/backend/.env
+apps/frontend/.env
+
+# Build outputs
+dist/
+build/
+*.tsbuildinfo
+apps/backend/dist/
+apps/backend/generated/prisma/
+apps/backend/src/generated/prisma/
+apps/frontend/dist/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Uploads & generated local files
+apps/backend/uploads/*
+!apps/backend/uploads/.gitkeep
+
+# Taste skill temporary files
+.taste-skill/
+shots/
+
+# IDE & OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

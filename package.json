@@ -1,0 +1,16 @@
+{
+  "name": "griya-asri-residence",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Griya Asri Residence - Web Management & Booking System",
+  "scripts": {
+    "dev:backend": "npm --prefix apps/backend run start:dev",
+    "dev:frontend": "npm --prefix apps/frontend run dev",
+    "build:backend": "npm --prefix apps/backend run build",
+    "build:frontend": "npm --prefix apps/frontend run build",
+    "build": "npm run build:backend && npm run build:frontend",
+    "prisma:generate": "npm --prefix apps/backend run prisma:generate",
+    "prisma:migrate": "npm --prefix apps/backend run prisma:migrate",
+    "prisma:seed": "npm --prefix apps/backend run prisma:seed"
+  }
+}

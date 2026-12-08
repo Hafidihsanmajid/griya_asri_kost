@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Griya Asri Residence Design Tokens (RULES.md & taste-skill) */
+  --g-main: #FAFAF9;
+  --g-alt: #F5F5F4;
+  --ink: #1C1917;
+  --muted: #57534E;
+  --border: #E7E5E4;
+  --action: #14532D;
+  --action-hover: #047857;
+  --on-action: #FAFAF9;
+
+  --font-heading: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+  --font-body: Inter, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--g-main);
+    color: var(--ink);
+    font-family: var(--font-body);
+    scroll-padding-top: 0;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--g-main);
+    color: var(--ink);
+    min-height: 100svh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--action);
+    outline-offset: 2px;
+  }
+}
